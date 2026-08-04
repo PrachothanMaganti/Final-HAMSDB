@@ -1,0 +1,57 @@
+<app-header></app-header>
+<div class="container mt-4">
+  <h2 class="mb-3 text-primary">Book an Appointment</h2>
+
+  <form (ngSubmit)="bookAppointment()">
+    <input type="hidden" [(ngModel)]="appointment.appointmentID" name="appointmentID" />
+
+    <div class="mb-3">
+      <label for="patientID" class="form-label">Patient ID:</label>
+      <input
+        type="number"
+        id="patientID"
+        [(ngModel)]="appointment.patientID"
+        name="patientID"
+        class="form-control"
+        disabled
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="doctor" class="form-label">Select Doctor:</label>
+      <select
+        id="doctor"
+        [(ngModel)]="selectedDoctorId"
+        name="doctor"
+        class="form-select"
+        (change)="onDoctorSelect()"
+        required
+      >
+        <option [ngValue]="0" disabled>Select a doctor</option>
+        <option *ngFor="let doc of doctors" [ngValue]="doc.id">{{ doc.name }}</option>
+      </select>
+    </div>
+
+    <div class="mb-3" *ngIf="availableTimeSlots.length > 0">
+      <label for="timeslot" class="form-label">Select Time Slot:</label>
+      <select
+        id="timeslot"
+        [(ngModel)]="selectedTimeSlotId"
+        name="timeslot"
+        class="form-select"
+        (change)="onTimeSlotSelect(selectedTimeSlotId)"
+        required
+      >
+        <option [ngValue]="0" disabled>Select a time slot</option>
+        <option *ngFor="let slot of availableTimeSlots" [ngValue]="slot.timeSlotID">
+          {{ slot.date | date: 'shortDate' }} | {{ slot.startTime }} - {{ slot.endTime }}
+        </option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Book Appointment</button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="resetForm()">Cancel</button>
+  </form>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,29 @@
+.dropdown:hover > .dropdown-menu {
+  display: block;
+}
+
+.badge-custom {
+  transform: translate(-75%, -75%);
+  top: 0px; /* Adjust this value to position the badge closer to the image */
+  left: 25px;
+  font-size: 0.6rem;
+  padding: 0.25em 0.45em;
+  border-radius: 75%;
+}
+
+img:hover {
+  cursor: pointer;
+}
+
+.navbar {
+  background-color: transparent !important;
+  border: none;
+}
+
+.gradient-custom {
+  /* background: #a572db;
+
+  background: -webkit-linear-gradient(to right, rgba(196, 153, 241, 0.9), rgba(109, 151, 223, 0.9));
+
+  background: linear-gradient(to right, rgba(190, 143, 241, 0.9), rgba(99, 149, 236, 0.9)); */
+}

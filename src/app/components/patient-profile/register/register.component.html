@@ -1,0 +1,50 @@
+<body>
+  <app-header></app-header>
+  <div class="container mt-5">
+    <div class="wrapper">
+    <div class="content">
+    <h2>Patient Registration</h2>
+    <form (ngSubmit)="onSubmit()" #patientForm="ngForm" novalidate>
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Enter your Name" id="name" [(ngModel)]="patient.name" name="name" required #name="ngModel" [class.is-invalid]="name.invalid && name.dirty">
+          <div *ngIf="name.invalid && name.dirty" class="invalid-feedback">
+            Name is required.
+          </div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="dateOfBirth" class="form-label">Date of Birth</label>
+        <div class="input-group">
+          <input type="date" class="form-control" id="dateOfBirth" [(ngModel)]="patient.dateOfBirth" name="dateOfBirth" required #dateOfBirth="ngModel" [class.is-invalid]="dateOfBirth.invalid && dateOfBirth.dirty">
+          <div *ngIf="dateOfBirth.invalid && dateOfBirth.dirty" class="invalid-feedback">
+            Date of Birth is required.
+          </div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <div class="input-group">
+          <input type="email" class="form-control" placeholder="example@example.com" id="email" [(ngModel)]="patient.email" name="email" required email #email="ngModel" [class.is-invalid]="email.invalid && email.dirty">
+          <div *ngIf="email.invalid && email.dirty" class="invalid-feedback">
+            Valid email is required.
+          </div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <div class="input-group">
+          <input type="password" class="form-control" placeholder="Enter your Password" id="password" [(ngModel)]="patient.password" name="password" required minlength="6" #password="ngModel" [class.is-invalid]="password.invalid && password.dirty">
+          <div *ngIf="password.invalid && password.dirty" class="invalid-feedback">
+            Password is required and must be at least 6 characters long.
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="patientForm.invalid">Register</button>
+    </form>
+  </div>
+  </div>
+  </div>
+  <app-footer></app-footer>
+</body>

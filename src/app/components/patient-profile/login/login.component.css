@@ -1,0 +1,12 @@
+.container{
+    width: 50%;
+    justify-self: center;
+}
+
+h2{
+    justify-self: center;
+}
+button{
+    display: block;
+  margin: auto;
+}

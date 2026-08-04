@@ -1,0 +1,71 @@
+<app-header></app-header>
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Doctor Availability</h2>
+  
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <div class="col" *ngFor="let slot of timeSlots">
+        <div class="card h-100 shadow-sm" (click)="openCard(slot)" style="cursor: pointer;">
+          <div class="card-body">
+            <h5 class="card-title">{{ slot.date }}</h5>
+            <p class="card-text">{{ slot.startTime }} - {{ slot.endTime }}</p>
+            <p class="card-text">
+              <span class="badge" [ngClass]="slot.isBooked ? 'bg-danger' : 'bg-success'">
+                {{ slot.isBooked ? 'Booked' : 'Available' }}
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <button class="btn btn-primary btn-lg rounded-circle position-fixed bottom-0 end-0 m-4 shadow" (click)="openAddForm()">
+      +
+    </button>
+  
+    <!-- Edit/Delete Modal -->
+    <div *ngIf="showForm && selectedSlot" class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5)">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">{{ isEditMode ? 'Edit Time Slot' : selectedSlot.date }}</h5>
+            <button type="button" class="btn-close" (click)="closeCard()"></button>
+          </div>
+          <div class="modal-body">
+            <div *ngIf="!isEditMode">
+              <p><strong>Time:</strong> {{ selectedSlot.startTime }} - {{ selectedSlot.endTime }}</p>
+              <p><strong>Booked:</strong> {{ selectedSlot.isBooked ? 'Yes' : 'No' }}</p>
+              <p *ngIf="selectedSlot.cancelReason"><strong>Cancel Reason:</strong> {{ selectedSlot.cancelReason }}</p>
+            </div>
+            <div *ngIf="isEditMode">
+              <div class="mb-3">
+                <label class="form-label">Date</label>
+                <input type="date" class="form-control" [(ngModel)]="selectedSlot.date" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Start Time</label>
+                <input type="time" class="form-control" [(ngModel)]="selectedSlot.startTime" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">End Time</label>
+                <input type="time" class="form-control" [(ngModel)]="selectedSlot.endTime" />
+              </div>
+              <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" [(ngModel)]="selectedSlot.isAvailable" id="isAvailableEdit" />
+                <label class="form-check-label" for="isAvailableEdit">Is Available</label>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Cancel Reason</label>
+                <input type="text" class="form-control" [(ngModel)]="selectedSlot.cancelReason" />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button *ngIf="!isEditMode" class="btn btn-warning" (click)="enableEdit()" >Edit</button>
+            <button *ngIf="!isEditMode" class="btn btn-danger" (click)="deleteSlot()" routeLink="/view-doctor-availability">Delete</button>
+            <button *ngIf="isEditMode" class="btn btn-success" (click)="saveChanges()">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

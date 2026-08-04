@@ -1,0 +1,56 @@
+<body>
+    <app-header></app-header>
+    <div class="container mt-5">
+      <h3>Patient Profile</h3>
+      <div *ngIf="patientProfile">
+        <table class="table table-bordered">
+          <tbody>
+            <tr>
+              <th>ID</th>
+              <td>{{ patientProfile.PatientID }}</td>
+            </tr>
+            <tr>
+              <th>Name</th>
+              <td>{{ patientProfile.Name }}</td>
+            </tr>
+            <tr>
+              <th>Date of Birth</th>
+              <td>{{ patientProfile.DateOfBirth | date }}</td>
+            </tr>
+            <tr>
+              <th>Contact Details</th>
+              <td>{{ patientProfile.ContactDetails }}</td>
+            </tr>
+          </tbody>
+        </table>
+  
+        <h4>Medical History</h4>
+        <div *ngIf="patientProfile.MedicalHistories?.$values?.length">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Diagnosis</th>
+                <th>Treatment</th>
+                <th>Date of Visit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let history of patientProfile.MedicalHistories.$values">
+                <td>{{ history.Diagnosis }}</td>
+                <td>{{ history.Treatment }}</td>
+                <td>{{ history.DateOfVisit | date }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="!patientProfile.MedicalHistories?.$values?.length">
+          <p>No medical history available.</p>
+        </div>
+      </div>
+      <div *ngIf="!patientProfile">
+        <p>Loading patient profile...</p>
+      </div>
+    </div>
+  </body>
+  
+  <app-footer></app-footer>

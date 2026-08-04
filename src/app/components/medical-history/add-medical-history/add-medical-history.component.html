@@ -1,0 +1,61 @@
+<app-header></app-header>
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Add Medical History</h2>
+    <form (ngSubmit)="onAdd()">
+      <!-- Patient ID -->
+      <div class="mb-3">
+        <label for="patientID" class="form-label">Patient ID</label>
+        <input
+          type="number"
+          id="patientID"
+          class="form-control"
+          [(ngModel)]="medicalHistory.patientID"
+          name="patientID"
+          required
+        />
+      </div>
+ 
+      <!-- Diagnosis -->
+      <div class="mb-3">
+        <label for="diagnosis" class="form-label">Diagnosis</label>
+        <input
+          type="text"
+          id="diagnosis"
+          class="form-control"
+          [(ngModel)]="medicalHistory.diagnosis"
+          name="diagnosis"
+          required
+        />
+      </div>
+ 
+      <!-- Treatment -->
+      <div class="mb-3">
+        <label for="treatment" class="form-label">Treatment</label>
+        <textarea
+          id="treatment"
+          class="form-control"
+          [(ngModel)]="medicalHistory.treatment"
+          name="treatment"
+          rows="3"
+          required
+        ></textarea>
+      </div>
+ 
+      <!-- Date of Visit -->
+      <div class="mb-3">
+        <label for="dateOfVisit" class="form-label">Date of Visit</label>
+        <input
+          type="date"
+          id="dateOfVisit"
+          class="form-control"
+          [(ngModel)]="medicalHistory.dateOfVisit"
+          name="dateOfVisit"
+          required
+        />
+      </div>
+ 
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-success w-100">Add Medical History</button>
+    </form>
+  </div>
+ <app-footer></app-footer>

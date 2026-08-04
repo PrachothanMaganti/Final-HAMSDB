@@ -1,0 +1,15 @@
+<app-header></app-header>
+<div class="container mt-4">
+  <h2 class="mb-3 text-primary">Booked Appointments</h2>
+
+  <div *ngIf="bookedSlots.length === 0" class="alert alert-info">No appointments booked.</div>
+
+  <div *ngFor="let slot of bookedSlots" class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">{{ slot.date }} | {{ slot.startTime }} - {{ slot.endTime }}</h5>
+      <p><strong>Patient ID:</strong> {{ slot.patientID }}</p>
+      <p><strong>Booked:</strong> {{ slot.isBooked ? 'Yes' : 'No' }}</p>
+      <p *ngIf="slot.cancelReason"><strong>Cancelled Reason:</strong> {{ slot.cancelReason }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<app-header></app-header>
+<div class="container mt-4">
+  <h2 class="text-primary">My Appointments</h2>
+  <table class="table table-bordered table-hover shadow-sm">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Doctor ID</th>
+        <th>Appointment Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let appointment of appointments">
+        <td>{{ appointment.appointmentID }}</td>
+        <td>{{ appointment.doctorId }}</td>
+        <td>{{ appointment.appointmentDate | date:'short' }}</td>
+        <td>{{ appointment.status }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="editAppointment(appointment.appointmentID)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteAppointment(appointment.appointmentID)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="appointments.length === 0">
+        <td colspan="5" class="text-center">No appointments found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,58 @@
+<body>
+  <nav class="navbar navbar-expand-lg gradient-custom navbar-light shadow-5-strong">
+    <div class="container-fluid">
+      <img width="48" height="48" src="https://img.icons8.com/emoji/48/hospital-emoji.png" routerLink="/home" />
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li *ngIf="isLoggedIn && !isAdmin" class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Appointments
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+              <li><a class="dropdown-item" routerLink="/manage-appointment">Create Appointment</a></li>
+              <li><a class="dropdown-item" routerLink="/list-appointment">View Appointment</a></li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li *ngIf="isLoggedIn && !isAdmin" class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Medical History
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+              <li><a class="dropdown-item" routerLink="/medical-history-add">Create Medical History</a></li>
+              <li><a class="dropdown-item" routerLink="/medical-history-list">View Medical History</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li *ngIf="isLoggedIn && isAdmin" class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Admin
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+              <li><a class="dropdown-item" routerLink="/view-doctor-availability">View Doctor Availability</a></li>
+              <li><a class="dropdown-item" routerLink="/add-doctor-availability">Add Doctor Availability</a></li>
+              <li><a class="dropdown-item" routerLink="/doctor-view-patient-appointments">View Patient Appointments</a></li>
+            </ul>
+          </li>
+        </ul>
+        <form class="d-flex">
+          <div *ngIf="isLoggedIn && !isAdmin" class="position-relative me-3 mt-2">
+                                    <img *ngIf="isLoggedIn" src="https://img.icons8.com/?size=100&id=0jVKJX19V7Pe&format=png&color=000000" routerLink="/notification" height="30">
+            <span *ngIf="notificationCount > 0" class="badge bg-danger position-absolute top-0 start-100 translate-middle badge-custom">{{ notificationCount }}</span>
+               </div>
+           
+
+          <button *ngIf="!isLoggedIn" class="btn btn-outline-success ms-1" type="button" routerLink="/register">Register</button>
+          <button *ngIf="isLoggedIn && !isAdmin" class="btn btn-outline-success me-2" type="button" (click)="redirectToMyProfile()">My Profile</button>
+          <button *ngIf="isLoggedIn" class="btn btn-outline-danger me-2" type="button" (click)="onLogoutClick()">Logout</button>
+        </form>
+     
+    </div>
+  </nav>
+</body>

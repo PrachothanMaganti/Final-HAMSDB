@@ -1,0 +1,34 @@
+h2 {
+    justify-self: center;
+}
+.form-control {
+    width: 300px; /* Adjusted width */
+    justify-self: center;
+}
+
+.btn {
+    margin-left: 47.5%;
+}
+.alert {
+    width: 50%;
+    justify-self: center;
+}
+.input-group {
+    display: flex;
+    align-items: center;
+}
+.invalid-feedback {
+    margin-left: 10px;
+    color: red;
+}
+
+.content{
+    flex: 1;
+    padding: 20px;
+}
+
+.wrapper{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
